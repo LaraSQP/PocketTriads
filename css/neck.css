@@ -1,0 +1,169 @@
+/* ========== Bass neck ========== */
+
+/* The root buttons and the view switch share the top row */
+#root-buttons
+{
+	display : flex;
+	gap     : 6px;
+}
+
+#root-buttons button:disabled
+{
+	opacity        : 0.35;
+	pointer-events : none;
+}
+
+/* The auto margin here and on the view switch shares the free space, which centers the clock */
+#clock-button
+{
+	margin-left          : auto;
+	min-width            : 130px;
+	font-variant-numeric : tabular-nums;
+}
+
+/* One rounded capsule, so it does not look like the other buttons */
+#view-switch
+{
+	display       : flex;
+	margin-left   : auto;
+	padding       : 2px;
+	border        : 1px solid var(--switch);
+	border-radius : 20px;
+}
+
+#view-switch button
+{
+	padding       : 5px 18px;
+	border        : none;
+	border-radius : 16px;
+	background    : transparent;
+	color         : var(--switch);
+}
+
+#view-switch button[aria-pressed="true"]
+{
+	background : var(--switch);
+	color      : var(--on-accent);
+}
+
+/* Never wraps, a second line would push the drums down */
+#neck-row
+{
+	flex-wrap: nowrap;
+}
+
+#neck-row button
+{
+	white-space: nowrap;
+}
+
+/* Takes the rest of the row and cuts off text that does not fit */
+#chord-info
+{
+	flex          : 1;
+	min-width     : 0;
+	margin-left   : 18px;
+	overflow      : hidden;
+	white-space   : nowrap;
+	text-overflow : ellipsis;
+	color         : var(--text-dim);
+}
+
+/* Space between the chord name and its notes */
+.info-details
+{
+	margin-left: 14px;
+}
+
+#chord-info .codicon
+{
+	margin: 0 4px;
+}
+
+/* The chord name */
+#chord-info strong
+{
+	color: var(--text);
+}
+
+/* Holds the neck and the count-in that covers it */
+#neck-area
+{
+	position      : relative;
+	margin-bottom : 28px;
+}
+
+#neck
+{
+	display : block;
+	width   : 100%;
+	/* stops fast clicking from highlighting text */
+	user-select: none;
+}
+
+#neck text
+{
+	font-weight: 600;
+	/* centers text left to right */
+	text-anchor: middle;
+	/* centers text top to bottom */
+	dominant-baseline: central;
+	/* clicks pass through to the circle below */
+	pointer-events: none;
+}
+
+#neck .note
+{
+	cursor: pointer;
+}
+
+/* The big 4 3 2 1 over the neck, clicks pass through it */
+#count-in
+{
+	position        : absolute;
+	inset           : 0;
+	display         : flex;
+	align-items     : center;
+	justify-content : center;
+	pointer-events  : none;
+	font-size       : 130px;
+	font-weight     : 700;
+	background      : rgb(0 0 0 / 55%);
+	color           : var(--playhead);
+}
+
+/* display above would otherwise win over the hidden attribute */
+#count-in[hidden]
+{
+	display: none;
+}
+
+/* Export and import sit under the view switch and stay quiet */
+#backup-buttons
+{
+	display     : flex;
+	gap         : 4px;
+	margin-left : auto;
+}
+
+#backup-buttons button
+{
+	padding      : 5px 8px;
+	font-size    : 13px;
+	background   : transparent;
+	color        : var(--text-dim);
+	border-color : transparent;
+}
+
+#backup-buttons button:hover
+{
+	color        : var(--text);
+	border-color : var(--border);
+}
+
+/* The same triad shape as the site icon, colored like the button text */
+.triad-icon
+{
+	margin-right : 6px;
+	mask         : url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 52 52"%3E%3Cpath d="M46 46L16 20H48" fill="none" stroke="black" stroke-width="6" stroke-linejoin="round"/%3E%3Ccircle cx="46" cy="46" r="10"/%3E%3Ccircle cx="16" cy="20" r="8"/%3E%3Ccircle cx="48" cy="20" r="8"/%3E%3C/svg%3E') center / contain no-repeat;
+}

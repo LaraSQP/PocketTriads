@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A major triad shape: root, third and fifth -->
+  <rect width="64" height="64" rx="14" fill="#3a2c24"/>
+  <path d="M46 46L16 20H48" fill="none" stroke="#f0e4c6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="46" cy="46" r="10" fill="#c2b293"/>
+  <circle cx="16" cy="20" r="8" fill="#f0e4c6"/>
+  <circle cx="48" cy="20" r="8" fill="#f0e4c6"/>
+</svg>

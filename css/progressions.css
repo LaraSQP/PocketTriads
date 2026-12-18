@@ -1,0 +1,310 @@
+/* ========== Chord progressions ========== */
+
+/* The text box takes whatever the buttons leave */
+#progression-controls
+{
+	flex-wrap: nowrap;
+}
+
+#progression-controls button
+{
+	white-space: nowrap;
+}
+
+#progression-input
+{
+	flex          : 1;
+	min-width     : 0;
+	padding       : 7px 10px;
+	border-radius : 6px;
+	font          : 15px ui-monospace, Consolas, monospace;
+	background    : var(--panel);
+	color         : var(--text);
+	border        : 1px solid var(--border);
+}
+
+#progression-input::placeholder
+{
+	opacity: 0.5;
+}
+
+/* One line of boxes with a fixed height, so the page never grows */
+#chord-boxes
+{
+	position      : relative;
+	display       : flex;
+	align-items   : stretch;
+	gap           : 6px;
+	height        : 56px;
+	margin-bottom : 8px;
+	overflow      : hidden;
+}
+
+/* Four fill the row, more get narrower, past eight the row slides */
+.chord-box
+{
+	display         : flex;
+	flex            : 1 0 calc((100% - 42px) / 8);
+	flex-direction  : column;
+	align-items     : center;
+	justify-content : center;
+	gap             : 6px;
+	max-width       : calc((100% - 18px) / 4);
+	border-radius   : 6px;
+	overflow        : hidden;
+	white-space     : nowrap;
+	background      : var(--panel);
+	border          : 1px solid var(--border);
+}
+
+.chord-box.current
+{
+	background   : var(--accent);
+	border-color : var(--accent);
+	color        : var(--on-accent);
+}
+
+.chord-box.next
+{
+	border: 1px dashed var(--accent);
+}
+
+/* One segment per bar, filled as the bars are played */
+.bar-marks
+{
+	display         : flex;
+	justify-content : center;
+	align-items     : center;
+	gap             : 3px;
+	width           : 80%;
+	height          : 9px;
+	font-size       : 11px;
+}
+
+.bar-marks i
+{
+	flex          : 1;
+	height        : 9px;
+	border-radius : 2px;
+	opacity       : 0.28;
+	background    : currentColor;
+}
+
+.bar-marks i.done
+{
+	opacity: 1;
+}
+
+/* Hints, errors and the empty list */
+.message
+{
+	align-self : center;
+	font-size  : 13px;
+	color      : var(--text-dim);
+}
+
+#progression-list .message
+{
+	display : block;
+	padding : 7px 10px;
+}
+
+.message.error
+{
+	color: #d89a8c;
+}
+
+/* Four rows tall, then it scrolls */
+#progression-list
+{
+	position        : relative;
+	height          : 122px;
+	overflow-y      : auto;
+	border-radius   : 6px;
+	border          : 1px solid var(--border);
+	scrollbar-color : var(--border) transparent;
+}
+
+.progression-row
+{
+	display     : flex;
+	align-items : center;
+	gap         : 10px;
+	height      : 30px;
+	padding     : 0 6px 0 7px;
+	border-left : 3px solid transparent;
+	cursor      : pointer;
+	font-size   : 14px;
+	white-space : nowrap;
+}
+
+.progression-row:hover
+{
+	background: var(--panel);
+}
+
+.progression-row[aria-selected="true"]
+{
+	background        : #2a251f;
+	border-left-color : var(--accent);
+}
+
+/* A fixed width lines the chords up in a column, long names are cut short */
+.row-name
+{
+	flex          : 0 0 140px;
+	overflow      : hidden;
+	text-overflow : ellipsis;
+}
+
+.row-text
+{
+	flex          : 1;
+	min-width     : 0;
+	overflow      : hidden;
+	text-overflow : ellipsis;
+	font          : 13px ui-monospace, Consolas, monospace;
+	color         : var(--text-dim);
+}
+
+.row-bars
+{
+	font-size : 12px;
+	color     : var(--text-dim);
+}
+
+/* Only the highlighted row shows its buttons, the space is kept in the others */
+.row-button
+{
+	min-width  : 0;
+	padding    : 2px 4px;
+	visibility : hidden;
+
+	background   : transparent;
+	border-color : transparent;
+}
+
+.row-button .codicon[class*="codicon-"]
+{
+	margin: 0;
+}
+
+.progression-row[aria-selected="true"] .row-button
+{
+	visibility: inherit;
+}
+
+/* ---------- Mixer ---------- */
+
+#sound-wrap
+{
+	position : relative;
+	display  : flex;
+}
+
+/* Floats above the speaker button, so it takes no room on the page */
+#mixer
+{
+	position              : absolute;
+	right                 : 0;
+	bottom                : calc(100% + 6px);
+	z-index               : 1;
+	display               : grid;
+	grid-template-columns : auto 140px;
+	align-items           : center;
+	gap                   : 6px 10px;
+	padding               : 10px 12px;
+	border-radius         : 8px;
+	font-size             : 13px;
+	background            : var(--panel);
+	border                : 1px solid var(--border);
+	visibility            : hidden;
+	/* waits a moment before closing, in case the mouse slips off */
+	transition: visibility 0s 0.4s;
+}
+
+/* Fills the gap to the button, so the mouse can travel across it */
+#mixer::after
+{
+	content  : '';
+	position : absolute;
+	top      : 100%;
+	right    : 0;
+	left     : 0;
+	height   : 8px;
+}
+
+#sound-wrap:hover #mixer,
+#sound-wrap:has(:focus-visible) #mixer,
+#sound-wrap:has(input:active) #mixer
+{
+	visibility : visible;
+	transition : none;
+}
+
+/* The light on the note being played lets clicks through */
+#sounding
+{
+	pointer-events: none;
+}
+
+/* ---------- Choosing dialog ---------- */
+
+#choose-dialog
+{
+	width         : 560px;
+	padding       : 18px;
+	border-radius : 8px;
+	background    : var(--panel);
+	color         : var(--text);
+	border        : 1px solid var(--border);
+}
+
+#choose-dialog::backdrop
+{
+	background: rgb(0 0 0 / 65%);
+}
+
+#choose-dialog h2
+{
+	margin    : 0 0 12px;
+	font-size : 16px;
+}
+
+#choose-list
+{
+	max-height      : 320px;
+	margin          : 6px 0 14px;
+	overflow-y      : auto;
+	scrollbar-color : var(--border) transparent;
+}
+
+.choose-row
+{
+	display     : flex;
+	align-items : center;
+	gap         : 10px;
+	padding     : 4px 0;
+	cursor      : pointer;
+	white-space : nowrap;
+}
+
+.choose-row input
+{
+	accent-color: var(--accent-dim);
+}
+
+.choose-note
+{
+	overflow      : hidden;
+	text-overflow : ellipsis;
+	font-size     : 13px;
+	color         : var(--text-dim);
+}
+
+#choose-buttons
+{
+	display         : flex;
+	justify-content : flex-end;
+	gap             : 6px;
+}

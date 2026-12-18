@@ -1,0 +1,28 @@
+# config
+.vscode/
+..out/
+.idea/
+*.swp
+*~
+config.php
+.env
+.env.*
+!.env.example
+
+# db dumps and backups
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.orig
+
+# logs
+*.log
+error_log
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
