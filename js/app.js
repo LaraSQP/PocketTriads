@@ -14,6 +14,7 @@ function ConnectNeckControls()
 	SHARP_NAMES.forEach( ( name, note ) =>
 	{
 		const button = document.createElement( 'button' );
+
 		button.addEventListener( 'click', () => SelectRoot( note ) );
 		document.getElementById( 'root-buttons' ).appendChild( button );
 	} );
@@ -27,17 +28,7 @@ function ConnectNeckControls()
 
 	for( const button of document.querySelectorAll( '#view-switch button' ) )
 	{
-		button.addEventListener( 'click', () =>
-		{
-			// The progression is only shown in the triads view
-			if( playPlan !== null )
-			{
-				TogglePlay();
-			}
-			view         = button.dataset.view;
-			hoveredPitch = null;
-			DrawNeck();
-		} );
+		button.addEventListener( 'click', () => SelectView( button.dataset.view ) );
 	}
 
 	// Clicking the selected count again turns the filter off
@@ -46,8 +37,10 @@ function ConnectNeckControls()
 		button.addEventListener( 'click', () =>
 		{
 			const count = Number( button.dataset.count );
+
 			stringCount = ( stringCount === count ) ? 0 : count;
 			pinnedPitch = null;
+
 			DrawNeck();
 		} );
 	}
@@ -56,6 +49,7 @@ function ConnectNeckControls()
 	OnClick( 'neck', HandleNeckClick );
 
 	const neck = document.getElementById( 'neck' );
+
 	neck.addEventListener( 'mouseover', ( event ) => SetHoveredPitch( event.target.closest( '.note' ) ) );
 	neck.addEventListener( 'mouseleave', () => SetHoveredPitch( null ) );
 }
@@ -67,8 +61,10 @@ function SelectRoot( note )
 	{
 		TogglePlay();
 	}
+
 	rootNote   = note;
 	shapeStart = LowestShapeStart();
+
 	DrawNeck();
 	RenderChordBoxes();
 }
@@ -79,13 +75,16 @@ function SelectThird( third )
 	{
 		TogglePlay();
 	}
+
 	thirdSize = third;
+
 	DrawNeck();
 }
 
 function SelectNames( names )
 {
 	noteNames = names;
+
 	DrawNeck();
 	RenderChordBoxes();
 }
@@ -98,6 +97,7 @@ function SetHoveredPitch( marker )
 	}
 
 	const pitch = ( marker !== null ) ? PitchAt( Number( marker.dataset.string ), Number( marker.dataset.fret ) ) : null;
+	
 	if( pitch !== hoveredPitch )
 	{
 		hoveredPitch = pitch;
@@ -116,6 +116,7 @@ function HandleNeckClick( event )
 		if( view === 'pitches' )
 		{
 			pinnedPitch = null;
+
 			HighlightPitches();
 			SaveSettings();
 		}
@@ -125,11 +126,13 @@ function HandleNeckClick( event )
 	const string = Number( marker.dataset.string );
 	const fret   = Number( marker.dataset.fret );
 	const pitch  = PitchAt( string, fret );
+
 	PlayNote( pitch );
 
 	if( view === 'pitches' )
 	{
 		pinnedPitch = ( pinnedPitch === pitch ) ? null : pitch;
+
 		HighlightPitches();
 		SaveSettings();
 	}
@@ -138,6 +141,7 @@ function HandleNeckClick( event )
 		// Clicking a root marker moves the shape there
 		shapeStart     = { string, fret };
 		showShapeLines = true;
+
 		DrawNeck();
 	}
 }
@@ -149,6 +153,7 @@ function ConnectDrumControls()
 	OnClick( 'rock-button', () =>
 	{
 		pattern = ReadBeat( ROCK_BEAT );
+
 		ShowPattern();
 		MarkChanged();
 	} );
@@ -156,6 +161,7 @@ function ConnectDrumControls()
 	OnClick( 'metronome-button', () =>
 	{
 		pattern = ReadBeat( METRONOME_BEAT );
+
 		ShowPattern();
 		MarkChanged();
 	} );
@@ -163,6 +169,7 @@ function ConnectDrumControls()
 	OnClick( 'clear-button', () =>
 	{
 		pattern = DRUM_NAMES.map( () => Array( STEPS ).fill( false ) );
+
 		ShowPattern();
 		MarkChanged();
 	} );
@@ -171,7 +178,9 @@ function ConnectDrumControls()
 	const ChangeBpm = ( event ) =>
 	{
 		const before = bpm;
+
 		SetBpm( event.target.value );
+
 		if( bpm !== before )
 		{
 			MarkChanged();
@@ -284,6 +293,7 @@ function StepShape( direction )
 	}
 
 	const starts = ShapeStartsFor( rootNote, thirdSize );
+
 	let index    = starts.findIndex( start => ( start.string === shapeStart.string ) && ( start.fret === shapeStart.fret ) );
 
 	if( index >= 0 )
@@ -303,6 +313,7 @@ function StepShape( direction )
 	// Adding the length first keeps the result from going negative
 	shapeStart     = starts[ ( index + starts.length ) % starts.length ];
 	showShapeLines = true;
+
 	DrawNeck();
 }
 
@@ -310,6 +321,7 @@ function StepShape( direction )
 function StepProgression( direction )
 {
 	const first = FirstChord();
+
 	if( ( playPlan !== null ) || ( first === null ) )
 	{
 		return;
@@ -319,6 +331,7 @@ function StepProgression( direction )
 	const index  = starts.findIndex( start => ( start.string === first.start.string ) && ( start.fret === first.start.fret ) );
 
 	progressionStart = starts[ ( index + direction + starts.length ) % starts.length ];
+
 	DrawNeck();
 }
 
@@ -357,10 +370,56 @@ function ConnectArrowKeys()
 	} );
 }
 
+// Shows one of the four views
+function SelectView( name )
+{
+	// The progression is only shown in the triads view
+	if( playPlan !== null )
+	{
+		TogglePlay();
+	}
+
+	view         = name;
+	hoveredPitch = null;
+
+	DrawNeck();
+}
+
+const VIEW_KEYS = { KeyT: 'triads', KeyC: 'chords', KeyN: 'notes', KeyP: 'pitches' };
+
+// Alt and T, C, N or P pick Triads, Chords, Notes or Pitches
+function ConnectViewKeys()
+{
+	window.addEventListener( 'keydown', ( event ) =>
+	{
+		const name = VIEW_KEYS[ event.code ];
+
+		if( ( name === undefined )
+			|| ( event.altKey === false )
+			|| ( event.shiftKey === true )
+			|| ( event.ctrlKey === true )
+			|| ( event.metaKey === true )
+			|| ( IsDialogOpen() === true )
+			|| ( IsReportOpen() === true ) )
+		{
+			return;
+		}
+
+		// Alt with a letter can type a symbol on a Mac, so this stops that
+		event.preventDefault();
+
+		if( event.repeat === false )
+		{
+			SelectView( name );
+		}
+	}, true );
+}
+
 // Startup
 ConnectNeckControls();
 ConnectLetterKeys();
 ConnectArrowKeys();
+ConnectViewKeys();
 ConnectDrumControls();
 ConnectProgressionControls();
 ConnectMixer();

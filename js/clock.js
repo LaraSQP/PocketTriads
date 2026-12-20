@@ -163,8 +163,8 @@ function ShowTooltip()
 {
 	const button = document.getElementById( 'clock-button' );
 
-	button.title = 'Practice clock\nCtrl + space starts and stops it\nCtrl + shift + space resets it\n'
-		+ `Practiced today: ${FormatClock( PracticedToday() )}`;
+	button.title = `Practice clock\nPracticed today: ${FormatClock( PracticedToday() )}\n`
+		+ 'Ctrl + space starts and stops it\nCtrl + shift + space resets it';
 }
 
 // Measures from the moment of the press, so a busy page never makes the clock lose time
