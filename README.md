@@ -17,6 +17,7 @@ See each major and minor shape on the neck, then play through your own chord pro
 - A view of every note on the neck
 - A view that finds every place with the same pitch
 - Click any note to hear it
+- Four views, **Triads**, **Chords**, **Notes** and **Pitches**, picked with the switch or with **Alt+T**, **Alt+C**, **Alt+N** and **Alt+P**
 - Press a letter to pick that root, or Shift and a letter for its sharp
 
 **Chord progressions**
@@ -27,6 +28,8 @@ See each major and minor shape on the neck, then play through your own chord pro
 - A count-in, then the neck follows the progression and hints at the next shape
 - Play once or loop
 - Optional bass notes that walk each shape, root, third, fifth, third, lighting up on the neck
+- Turn the chord notes on or off with the speaker button or **Alt+S**
+- While stopped, click a chord box to see that chord faintly on the neck, click again to hide it, or use **Shift** with the arrow keys
 - Hover the speaker button to set the volume of notes and drums
 - Save, rename and delete progressions
 - Eight ready-made progressions are included, add your own in `presets.js`
@@ -36,7 +39,7 @@ See each major and minor shape on the neck, then play through your own chord pro
 
 - A practice clock that adds up the time of each day
 - Press **Ctrl+Space** to start or stop it, and **Ctrl+Shift+Space** to reset it to 0:00, the day keeps its total
-- A report, opened with the calendar button beside the clock, with totals, averages, streaks and comparisons
+- A report, opened with the calendar button beside the clock or with **Alt+R**, with totals, averages, streaks and comparisons
 - A calendar of every month since you started, newest first, where the days you practiced are lit and show their time. Only the first row shows until you ask for the earlier month
 - Export, import, or erase the practice time on its own
 
@@ -54,15 +57,15 @@ See each major and minor shape on the neck, then play through your own chord pro
 1. Pick a root note, then **Major** or **Minor**
 2. Turn **Shape lines** on to see a playable shape
 3. Click another root marker (filled circle) to move the shape there
-4. Use the left and right arrow keys to move between shapes
+4. Use the left and right arrow keys to move between shapes or between chords in the **Chords** view
 5. Click cells in the drum grid to change the beat
 6. Type a progression and press Enter
 7. Press **Space** to start or stop
-8. Press the clock while you practice, then open the report with the calendar button and close it with **Esc**
+8. Press the clock while you practice, then open the report with the calendar button or **Alt+R**, and close it the same way
 
 Shapes start on the E, A or D string. None is shown from the G string or where a shape would run past fret 22.
 
-Use the switch at the top right to change between **Triads**, **Notes** and **Pitches**. In **Pitches**, hover a note to find the same pitch elsewhere and click to pin it.
+Use the switch at the top right, or **Alt+T/C/N/P**, to change between **Triads**, **Chords**, **Notes** and **Pitches**. In **Pitches**, hover a note to find the same pitch elsewhere and click to pin it.
 
 Your settings, beat, progressions, and practice time are saved in the browser. Export makes a copy you can keep or move to another computer.
 

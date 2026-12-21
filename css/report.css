@@ -72,17 +72,22 @@ main.reporting #report-buttons
 	display : flex;
 }
 
-/* Quiet, like Export and Import on the main page */
-#report-buttons button
+/* Quiet, like Export and Import on the main page, the repo link looks the same */
+#report-buttons button,
+#report-buttons a
 {
-	padding      : 5px 8px;
-	font-size    : 13px;
-	background   : transparent;
-	color        : var( --text-dim );
-	border-color : transparent;
+	padding         : 5px 8px;
+	font-size       : 13px;
+	background      : transparent;
+	color           : var( --text-dim );
+	border-color    : transparent;
+	border          : 1px solid transparent;
+	border-radius   : 6px;
+	text-decoration : none;
 }
 
-#report-buttons button:hover
+#report-buttons button:hover,
+#report-buttons a:hover
 {
 	color        : var( --text );
 	border-color : var( --border );
