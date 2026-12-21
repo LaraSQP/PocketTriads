@@ -69,6 +69,16 @@
 	border: 1px dashed var(--accent);
 }
 
+.chord-box.clickable
+{
+	cursor: pointer;
+}
+
+.chord-box.clickable:hover
+{
+	border-color: var(--accent);
+}
+
 /* One segment per bar, filled as the bars are played */
 .bar-marks
 {

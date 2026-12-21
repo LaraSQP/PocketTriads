@@ -195,6 +195,20 @@ function StepPreview( direction )
 	RenderChordBoxes();
 }
 
+// A click on a chord box, only while the progression is not playing
+function ClickChordBox( index )
+{
+	if( playPlan !== null )
+	{
+		return;
+	}
+
+	previewIndex = ( previewIndex === index ) ? -1 : index;
+
+	DrawNeck();
+	RenderChordBoxes();
+}
+
 // Called when the drums start, returns false when there is no progression to follow
 function StartProgression()
 {
@@ -356,6 +370,7 @@ function RenderChordBoxes()
 	if( message !== '' )
 	{
 		area.appendChild( MakeElement( 'span', ( errors.length > 0 ) ? 'message error' : 'message', message ) );
+
 		return;
 	}
 
@@ -365,6 +380,13 @@ function RenderChordBoxes()
 		const box       = MakeElement( 'div', 'chord-box' );
 
 		box.title = `${ chord.label }, ${ chord.bars } ${ ( chord.bars === 1 ) ? 'bar' : 'bars' }`;
+
+		// While stopped a click shows the chord faintly on the neck, a second click hides it
+		if( playPlan === null )
+		{
+			box.classList.add( 'clickable' );
+			box.addEventListener( 'click', () => ClickChordBox( index ) );
+		}
 
 		if( isCurrent === true )
 		{
