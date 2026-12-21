@@ -3,12 +3,12 @@
 /* The text box takes whatever the buttons leave */
 #progression-controls
 {
-	flex-wrap: nowrap;
+	flex-wrap : nowrap;
 }
 
 #progression-controls button
 {
-	white-space: nowrap;
+	white-space : nowrap;
 }
 
 #progression-input
@@ -18,14 +18,14 @@
 	padding       : 7px 10px;
 	border-radius : 6px;
 	font          : 15px ui-monospace, Consolas, monospace;
-	background    : var(--panel);
-	color         : var(--text);
-	border        : 1px solid var(--border);
+	background    : var( --panel );
+	color         : var( --text );
+	border        : 1px solid var( --border );
 }
 
 #progression-input::placeholder
 {
-	opacity: 0.5;
+	opacity : 0.5;
 }
 
 /* One line of boxes with a fixed height, so the page never grows */
@@ -44,39 +44,39 @@
 .chord-box
 {
 	display         : flex;
-	flex            : 1 0 calc((100% - 42px) / 8);
+	flex            : 1 0 calc( ( 100% - 42px ) / 8 );
 	flex-direction  : column;
 	align-items     : center;
 	justify-content : center;
 	gap             : 6px;
-	max-width       : calc((100% - 18px) / 4);
+	max-width       : calc( ( 100% - 18px ) / 4 );
 	border-radius   : 6px;
 	overflow        : hidden;
 	white-space     : nowrap;
-	background      : var(--panel);
-	border          : 1px solid var(--border);
+	background      : var( --panel );
+	border          : 1px solid var( --border );
 }
 
 .chord-box.current
 {
-	background   : var(--accent);
-	border-color : var(--accent);
-	color        : var(--on-accent);
+	background   : var( --accent );
+	border-color : var( --accent );
+	color        : var( --on-accent );
 }
 
 .chord-box.next
 {
-	border: 1px dashed var(--accent);
+	border : 1px dashed var( --accent );
 }
 
 .chord-box.clickable
 {
-	cursor: pointer;
+	cursor : pointer;
 }
 
 .chord-box.clickable:hover
 {
-	border-color: var(--accent);
+	border-color : var( --accent );
 }
 
 /* One segment per bar, filled as the bars are played */
@@ -102,7 +102,7 @@
 
 .bar-marks i.done
 {
-	opacity: 1;
+	opacity : 1;
 }
 
 /* Hints, errors and the empty list */
@@ -110,7 +110,7 @@
 {
 	align-self : center;
 	font-size  : 13px;
-	color      : var(--text-dim);
+	color      : var( --text-dim );
 }
 
 #progression-list .message
@@ -121,7 +121,7 @@
 
 .message.error
 {
-	color: #d89a8c;
+	color : #d89a8c;
 }
 
 /* Four rows tall, then it scrolls */
@@ -131,8 +131,8 @@
 	height          : 122px;
 	overflow-y      : auto;
 	border-radius   : 6px;
-	border          : 1px solid var(--border);
-	scrollbar-color : var(--border) transparent;
+	border          : 1px solid var( --border );
+	scrollbar-color : var( --border ) transparent;
 }
 
 .progression-row
@@ -150,13 +150,13 @@
 
 .progression-row:hover
 {
-	background: var(--panel);
+	background : var( --panel );
 }
 
-.progression-row[aria-selected="true"]
+.progression-row[ aria-selected = "true" ]
 {
 	background        : #2a251f;
-	border-left-color : var(--accent);
+	border-left-color : var( --accent );
 }
 
 /* A fixed width lines the chords up in a column, long names are cut short */
@@ -174,13 +174,13 @@
 	overflow      : hidden;
 	text-overflow : ellipsis;
 	font          : 13px ui-monospace, Consolas, monospace;
-	color         : var(--text-dim);
+	color         : var( --text-dim );
 }
 
 .row-bars
 {
 	font-size : 12px;
-	color     : var(--text-dim);
+	color     : var( --text-dim );
 }
 
 /* Only the highlighted row shows its buttons, the space is kept in the others */
@@ -194,14 +194,14 @@
 	border-color : transparent;
 }
 
-.row-button .codicon[class*="codicon-"]
+.row-button .codicon[ class *= "codicon-" ]
 {
-	margin: 0;
+	margin : 0;
 }
 
-.progression-row[aria-selected="true"] .row-button
+.progression-row[ aria-selected = "true" ] .row-button
 {
-	visibility: inherit;
+	visibility : inherit;
 }
 
 /* ---------- Mixer ---------- */
@@ -217,7 +217,7 @@
 {
 	position              : absolute;
 	right                 : 0;
-	bottom                : calc(100% + 6px);
+	bottom                : calc( 100% + 6px );
 	z-index               : 1;
 	display               : grid;
 	grid-template-columns : auto 140px;
@@ -226,11 +226,11 @@
 	padding               : 10px 12px;
 	border-radius         : 8px;
 	font-size             : 13px;
-	background            : var(--panel);
-	border                : 1px solid var(--border);
+	background            : var( --panel );
+	border                : 1px solid var( --border );
 	visibility            : hidden;
 	/* waits a moment before closing, in case the mouse slips off */
-	transition: visibility 0s 0.4s;
+	transition            : visibility 0s 0.4s;
 }
 
 /* Fills the gap to the button, so the mouse can travel across it */
@@ -245,8 +245,8 @@
 }
 
 #sound-wrap:hover #mixer,
-#sound-wrap:has(:focus-visible) #mixer,
-#sound-wrap:has(input:active) #mixer
+#sound-wrap:has( :focus-visible ) #mixer,
+#sound-wrap:has( input:active ) #mixer
 {
 	visibility : visible;
 	transition : none;
@@ -255,7 +255,7 @@
 /* The light on the note being played lets clicks through */
 #sounding
 {
-	pointer-events: none;
+	pointer-events : none;
 }
 
 /* ---------- Choosing dialog ---------- */
@@ -265,14 +265,14 @@
 	width         : 560px;
 	padding       : 18px;
 	border-radius : 8px;
-	background    : var(--panel);
-	color         : var(--text);
-	border        : 1px solid var(--border);
+	background    : var( --panel );
+	color         : var( --text );
+	border        : 1px solid var( --border );
 }
 
 #choose-dialog::backdrop
 {
-	background: rgb(0 0 0 / 65%);
+	background : rgb( 0 0 0 / 65% );
 }
 
 #choose-dialog h2
@@ -286,7 +286,7 @@
 	max-height      : 320px;
 	margin          : 6px 0 14px;
 	overflow-y      : auto;
-	scrollbar-color : var(--border) transparent;
+	scrollbar-color : var( --border ) transparent;
 }
 
 .choose-row
@@ -301,7 +301,7 @@
 
 .choose-row input
 {
-	accent-color: var(--accent-dim);
+	accent-color : var( --accent-dim );
 }
 
 .choose-note
@@ -309,7 +309,7 @@
 	overflow      : hidden;
 	text-overflow : ellipsis;
 	font-size     : 13px;
-	color         : var(--text-dim);
+	color         : var( --text-dim );
 }
 
 #choose-buttons

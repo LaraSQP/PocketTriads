@@ -2,28 +2,28 @@
 
 #report-button
 {
-	margin-left: 0;
+	margin-left : 0;
 }
 
-#report-button .codicon[class*="codicon-"]
+#report-button .codicon[ class *= "codicon-" ]
 {
-	margin: 0;
+	margin : 0;
 }
 
 #report
 {
-	display: none;
+	display : none;
 }
 
 /* The report takes the place of everything under the top row */
-main.reporting > :not(:first-child):not(#report)
+main.reporting > :not( :first-child ):not( #report )
 {
-	display: none;
+	display : none;
 }
 
 main.reporting #report
 {
-	display: block;
+	display : block;
 }
 
 /* Hidden but still in place, so the clock does not move */
@@ -31,13 +31,13 @@ main.reporting #report
 main.reporting #root-buttons,
 main.reporting #view-switch
 {
-	visibility: hidden !important;
+	visibility : hidden !important;
 }
 
 /* The top row, which the title and the buttons of the report are placed on */
 main > .row:first-child
 {
-	position: relative;
+	position : relative;
 }
 
 #report-title,
@@ -46,7 +46,7 @@ main > .row:first-child
 	display   : none;
 	position  : absolute;
 	top       : 50%;
-	transform : translateY(-50%);
+	transform : translateY( -50% );
 }
 
 #report-title
@@ -64,12 +64,12 @@ main > .row:first-child
 
 main.reporting #report-title
 {
-	display: block;
+	display : block;
 }
 
 main.reporting #report-buttons
 {
-	display: flex;
+	display : flex;
 }
 
 /* Quiet, like Export and Import on the main page */
@@ -78,20 +78,20 @@ main.reporting #report-buttons
 	padding      : 5px 8px;
 	font-size    : 13px;
 	background   : transparent;
-	color        : var(--text-dim);
+	color        : var( --text-dim );
 	border-color : transparent;
 }
 
 #report-buttons button:hover
 {
-	color        : var(--text);
-	border-color : var(--border);
+	color        : var( --text );
+	border-color : var( --border );
 }
 
 #report-stats
 {
 	display               : grid;
-	grid-template-columns : repeat(7, minmax(0, 1fr));
+	grid-template-columns : repeat( 7, minmax( 0, 1fr ) );
 	gap                   : 8px;
 	margin-bottom         : 28px;
 }
@@ -103,13 +103,13 @@ main.reporting #report-buttons
 	gap            : 4px;
 	padding        : 8px 10px;
 	border-radius  : 6px;
-	border         : 1px solid var(--border);
+	border         : 1px solid var( --border );
 }
 
 .stat-name
 {
 	font-size : 12px;
-	color     : var(--text-dim);
+	color     : var( --text-dim );
 }
 
 .stat-value
@@ -123,7 +123,7 @@ main.reporting #report-buttons
 .year-months
 {
 	display               : grid;
-	grid-template-columns : repeat(3, max-content);
+	grid-template-columns : repeat( 3, max-content );
 	justify-content       : center;
 	align-items           : start;
 	gap                   : 28px 64px;
@@ -133,7 +133,7 @@ main.reporting #report-buttons
 .month
 {
 	display               : grid;
-	grid-template-columns : repeat(7, 34px);
+	grid-template-columns : repeat( 7, 34px );
 	gap                   : 4px;
 	text-align            : center;
 }
@@ -148,7 +148,7 @@ main.reporting #report-buttons
 .week-day
 {
 	font-size : 12px;
-	color     : var(--text-dim);
+	color     : var( --text-dim );
 }
 
 .day
@@ -157,8 +157,8 @@ main.reporting #report-buttons
 	border-radius : 6px;
 	font-size     : 13px;
 	line-height   : 32px;
-	background    : var(--panel);
-	border        : 1px solid var(--border);
+	background    : var( --panel );
+	border        : 1px solid var( --border );
 	user-select   : none;
 }
 
@@ -166,20 +166,20 @@ main.reporting #report-buttons
 .day.practiced
 {
 	font-weight  : 600;
-	background   : var(--accent);
-	border-color : var(--accent);
-	color        : var(--on-accent);
+	background   : var( --accent );
+	border-color : var( --accent );
+	color        : var( --on-accent );
 }
 
 .day.today
 {
-	outline        : 2px solid var(--playhead);
+	outline        : 2px solid var( --playhead );
 	outline-offset : 1px;
 }
 
 .day.future
 {
-	opacity: 0.35;
+	opacity : 0.35;
 }
 
 /* A large year between two lines */
@@ -191,7 +191,7 @@ main.reporting #report-buttons
 	margin      : 28px 0;
 	font-size   : 34px;
 	font-weight : 600;
-	color       : var(--switch);
+	color       : var( --switch );
 }
 
 .year-break::before,
@@ -199,13 +199,13 @@ main.reporting #report-buttons
 {
 	content    : '';
 	flex       : 1;
-	border-top : 2px solid var(--switch);
+	border-top : 2px solid var( --switch );
 }
 
 /* The All box of the dialog is hidden when there is only one choice */
-.choose-row[hidden]
+.choose-row[ hidden ]
 {
-	display: none;
+	display : none;
 }
 
 /* Stays at the top of the window once scrolled past, so hiding is always at hand */
@@ -218,10 +218,10 @@ main.reporting #report-buttons
 	justify-content : center;
 	margin-top      : 12px;
 	padding         : 8px 0;
-	background      : var(--page);
+	background      : var( --page );
 }
 
 .more-bar + .year-months
 {
-	margin-top: 16px;
+	margin-top : 16px;
 }

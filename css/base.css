@@ -3,22 +3,22 @@
 :root
 {
 	/* page background */
-	--page: #000000;
+	--page       : #000000;
 	/* buttons and boxes that are off */
-	--panel    :  #141211;
-	--border   :  #4a443d;
-	--text     :  #cfc8bc;
-	--text-dim :  #8a857d;
+	--panel      : #141211;
+	--border     : #4a443d;
+	--text       : #cfc8bc;
+	--text-dim   : #8a857d;
 	/* selected buttons */
-	--accent: #c2b293;
+	--accent     : #c2b293;
 	/* active drum steps and slider */
-	--accent-dim: #a8977a;
+	--accent-dim : #a8977a;
 	/* text on top of the accent color */
-	--on-accent: #15120f;
+	--on-accent  : #15120f;
 	/* outline of the step being played */
-	--playhead: #fff0d2;
+	--playhead   : #fff0d2;
 	/* the view switch has its own color so it stands apart */
-	--switch: #7894b0;
+	--switch     : #7894b0;
 }
 
 /* ========== General page layout ========== */
@@ -26,15 +26,15 @@
 /* Makes width and height include padding and borders */
 *
 {
-	box-sizing: border-box;
+	box-sizing : border-box;
 }
 
 body
 {
 	margin     : 0;
 	font       : 15px system-ui, sans-serif;
-	background : var(--page);
-	color      : var(--text);
+	background : var( --page );
+	color      : var( --text );
 }
 
 /* Desktop only, so the page never gets narrower than 1100px */
@@ -59,7 +59,7 @@ main
 /* Extra space between groups of controls */
 .gap
 {
-	width: 18px;
+	width : 18px;
 }
 
 /* ========== Buttons and inputs ========== */
@@ -70,77 +70,77 @@ button
 	border-radius : 6px;
 	font          : inherit;
 	cursor        : pointer;
-	background    : var(--panel);
-	color         : var(--text);
-	border        : 1px solid var(--border);
+	background    : var( --panel );
+	color         : var( --text );
+	border        : 1px solid var( --border );
 }
 
 button:hover
 {
-	border-color: var(--text-dim);
+	border-color : var( --text-dim );
 }
 
 /* The JavaScript sets aria-pressed to "true" on whatever is selected */
-button[aria-pressed="true"]
+button[ aria-pressed = "true" ]
 {
 	font-weight  : 600;
-	background   : var(--accent);
-	border-color : var(--accent);
-	color        : var(--on-accent);
+	background   : var( --accent );
+	border-color : var( --accent );
+	color        : var( --on-accent );
 }
 
 /* Lines icons up with the text beside them */
-.codicon[class*="codicon-"]
+.codicon[ class *= "codicon-" ]
 {
-	vertical-align: text-bottom;
+	vertical-align : text-bottom;
 }
 
-button .codicon[class*="codicon-"]
+button .codicon[ class *= "codicon-" ]
 {
-	margin-right: 6px;
+	margin-right : 6px;
 }
 
 /* Buttons with only an icon have no text to keep apart from it */
-button.icon-only .codicon[class*="codicon-"]
+button.icon-only .codicon[ class *= "codicon-" ]
 {
-	margin: 0;
+	margin : 0;
 }
 
 /* Fixed width so it does not resize when the label changes to Stop */
 #play-button
 {
-	width: 90px;
+	width : 90px;
 }
 
 /* Turns an icon a quarter turn, it must be a block for the turn to apply */
 .codicon.sideways
 {
 	display   : inline-block;
-	transform : rotate(90deg);
+	transform : rotate( 90deg );
 }
 
-input[type="number"]
+input[ type = "number" ]
 {
 	width         : 70px;
 	padding       : 7px;
 	border-radius : 6px;
 	font          : inherit;
-	background    : var(--panel);
-	color         : var(--text);
-	border        : 1px solid var(--border);
+	background    : var( --panel );
+	color         : var( --text );
+	border        : 1px solid var( --border );
 }
 
-input[type="range"]
+input[ type = "range" ]
 {
 	width        : 140px;
-	accent-color : var(--accent-dim);
+	accent-color : var( --accent-dim );
 }
 
 /* The drum machine and the progressions share the space under the neck */
 .halves
 {
 	display               : grid;
-	grid-template-columns : minmax(0, 1fr) minmax(0, 1fr);
+	grid-template-columns : minmax( 0, 1fr ) minmax( 0, 1fr );
 	align-items           : start;
 	gap                   : 28px;
 }
