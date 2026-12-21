@@ -1,252 +1,252 @@
 <!doctype html>
-<html lang="en">
+<html lang = "en">
 
-<head>
-	<meta charset="utf-8" />
-	<!-- Browser tab -->
-	<title>Pocket Triads v1.19</title>
-	<link rel="icon" href="favicon.svg" type="image/svg+xml" />
-	<!-- Icon font -->
-	<link rel = "stylesheet" href="css/codicons/codicon.css" />
-	<!-- Colors, sizes, and layout -->
-	<link rel = "stylesheet" href="css/base.css" />
-	<link rel = "stylesheet" href="css/neck.css" />
-	<link rel = "stylesheet" href="css/drums.css" />
-	<link rel = "stylesheet" href="css/progressions.css" />
-	<link rel = "stylesheet" href="css/report.css" />
-</head>
+	<head>
+		<meta charset = "utf-8" />
+		<!-- Browser tab -->
+		<title>Pocket Triads v1.19</title>
+		<link rel = "icon" href = "favicon.svg" type = "image/svg+xml" />
+		<!-- Icon font -->
+		<link rel = "stylesheet" href = "css/codicons/codicon.css" />
+		<!-- Colors, sizes, and layout -->
+		<link rel = "stylesheet" href = "css/base.css" />
+		<link rel = "stylesheet" href = "css/neck.css" />
+		<link rel = "stylesheet" href = "css/drums.css" />
+		<link rel = "stylesheet" href = "css/progressions.css" />
+		<link rel = "stylesheet" href = "css/report.css" />
+	</head>
 
-<body>
-	<main>
-		<div class="row">
-			<!-- The twelve root note buttons are created by the JavaScript file -->
-			<div id="root-buttons"></div>
+	<body>
+		<main>
+			<div class = "row">
+				<!-- The twelve root note buttons are created by the JavaScript file -->
+				<div id = "root-buttons"></div>
 
-			<!-- Practice clock, a press starts it and the next press stops it -->
-			<button
-				id       = "clock-button"
-				title    = "Practice clock&#10;Ctrl + space starts and stops it&#10;Ctrl + shift + space resets it">
-				<i class = "codicon codicon-clock" aria-hidden="true"></i>
-				<span id = "clock-time">0:00</span>
-			</button>
-			<button
-				id         = "report-button"
-				class      = "icon-only"
-				title      = "Practice report&#10;Alt + R"
-				aria-label = "Practice report">
-				<i class   = "codicon codicon-calendar" aria-hidden="true"></i>
-			</button>
-
-			<!-- Chooses what the neck shows -->
-			<div id="view-switch" role="group" aria-label="View">
-				<button data-view="triads" title="Triad shapes for one chord&#10;Alt + T">
-					<span class="drawn-icon triad-icon" aria-hidden="true"></span>Triads
+				<!-- Practice clock, a press starts it and the next press stops it -->
+				<button
+					id    = "clock-button"
+					title = "Practice clock&#10;Ctrl + space starts and stops it&#10;Ctrl + shift + space resets it">
+					<i    class = "codicon codicon-clock" aria-hidden = "true"></i>
+					<span id    = "clock-time">0:00</span>
 				</button>
-				<button data-view="chords" title="Play along with a chord progression&#10;Alt + C">
-					<i class="codicon codicon-piano" aria-hidden="true"></i>Chords
+				<button
+					id         = "report-button"
+					class      = "icon-only"
+					title      = "Practice report&#10;Alt + R"
+					aria-label = "Practice report">
+					<i class = "codicon codicon-calendar" aria-hidden = "true"></i>
 				</button>
-				<button data-view="notes" title="Every note on the neck&#10;Alt + N">
-					<i class="codicon codicon-music" aria-hidden="true"></i>Notes
-				</button>
-				<button data-view="pitches" title="Places that sound the same&#10;Alt + P">
-					<i class="codicon codicon-pulse" aria-hidden="true"></i>Pitches
-				</button>
-			</div>
 
-			<!-- Shown only with the report, over the places of the root buttons and the view switch -->
-			<h2 id  = "report-title">Practice report</h2>
-			<div id = "report-buttons">
-				<button id="practice-export-button" title="Save your practice time to a file">
-					<i class="codicon codicon-desktop-download" aria-hidden="true"></i>Export
-				</button>
-				<button id="practice-import-button" title="Add the practice time from a file">
-					<i class="codicon codicon-folder-opened" aria-hidden="true"></i>Import
-				</button>
-				<button id="practice-erase-button" title="Delete all of your practice time">
-					<i class="codicon codicon-trash" aria-hidden="true"></i>Erase
-				</button>
-				<input id="practice-file" type="file" accept=".json,application/json" hidden />
-			</div>
-		</div>
-
-		<!-- The JavaScript file hides the buttons that the current view does not use -->
-		<div class="row" id="neck-row">
-			<button id  = "major-button" class="triads-only">Major</button>
-			<button id  = "minor-button" class="triads-only">Minor</button>
-			<span class = "gap triads-only"></span>
-
-			<button id  = "sharps-button">Sharps ♯</button>
-			<button id  = "flats-button">Flats ♭</button>
-			<span class = "gap"></span>
-
-			<button
-				id       = "lines-button"
-				class    = "shape-only"
-				title    = "Join the notes of a shape&#10;The left and right arrow keys move between shapes">
-				<i class = "codicon codicon-git-commit sideways" aria-hidden="true"></i>Shape lines
-			</button>
-
-			<!-- Shows only the pitches that can be played on this many strings -->
-			<button class = "count-button pitches-only" data-count="4">4 strings</button>
-			<button class = "count-button pitches-only" data-count="3">3</button>
-			<button class = "count-button pitches-only" data-count="2">2</button>
-			<button class = "count-button pitches-only" data-count="1">1</button>
-
-			<!-- Chord name or note details, filled in by the JavaScript file -->
-			<!-- aria-live makes screen readers announce the text when it changes -->
-			<span id="chord-info" aria-live="polite"></span>
-
-			<!-- Backup of progressions and settings, available in every view -->
-			<div id="backup-buttons">
-				<button id="export-button">
-					<i class="codicon codicon-desktop-download" aria-hidden="true"></i>Export
-				</button>
-				<button id="import-button" title="Add the progressions from a backup file">
-					<i class="codicon codicon-folder-opened" aria-hidden="true"></i>Import
-				</button>
-				<input id="import-file" type="file" accept=".json,application/json" hidden />
-			</div>
-		</div>
-
-		<!-- The count-in is shown on top of the neck -->
-		<div id="neck-area">
-			<!-- Empty drawing area for the neck, filled in by the JavaScript file -->
-			<!-- viewBox sets the drawing's own coordinate system, so it scales to any width -->
-			<svg id = "neck" viewBox="0 0 1400 260" role="img" aria-label="Four string bass neck"></svg>
-			<div id = "count-in" aria-live="assertive" hidden></div>
-		</div>
-
-		<div class="halves">
-			<section aria-label="Drum machine">
-				<!-- drum machine -->
-				<div class="row" id="drum-controls">
-					<button id="play-button" title="The space bar starts and also stops">
-						<i class="codicon codicon-play" aria-hidden="true"></i>Play
+				<!-- Chooses what the neck shows -->
+				<div id = "view-switch" role = "group" aria-label = "View">
+					<button data-view = "triads" title = "Triad shapes for one chord&#10;Alt + T">
+						<span class = "drawn-icon triad-icon" aria-hidden = "true"></span>Triads
 					</button>
-					<span class="gap"></span>
-
-					<label for="bpm-input">BPM</label>
-					<!-- The number box moves 1 BPM at a time -->
-					<span id="bpm-box">
-						<input id = "bpm-input" type="number" min="40" max="220" step="1" value="100" />
-						<span id  = "bpm-steps">
-							<button id="bpm-up" tabindex="-1" aria-label="Faster">
-								<i class="codicon codicon-chevron-up" aria-hidden="true"></i>
-							</button>
-							<button id="bpm-down" tabindex="-1" aria-label="Slower">
-								<i class="codicon codicon-chevron-down" aria-hidden="true"></i>
-							</button>
-						</span>
-					</span>
-					<!-- The slider moves 5 BPM at a time -->
-					<input id   = "bpm-slider" type="range" min="40" max="220" step="5" value="100" aria-label="Tempo" />
-					<span class = "gap"></span>
-
-					<button id="rock-button" class="icon-only" title="Rock beat" aria-label="Rock beat">
-						<i class="codicon codicon-zap" aria-hidden="true"></i>
+					<button data-view = "chords" title = "Play along with a chord progression&#10;Alt + C">
+						<i class = "codicon codicon-piano" aria-hidden = "true"></i>Chords
 					</button>
-					<button id="metronome-button" class="icon-only" title="Metronome - one click per beat"
-						aria-label  = "Metronome, one click per beat">
-						<span class = "drawn-icon metronome-icon" aria-hidden="true"></span>
+					<button data-view = "notes" title = "Every note on the neck&#10;Alt + N">
+						<i class = "codicon codicon-music" aria-hidden = "true"></i>Notes
 					</button>
-					<button
-						id          = "clear-button"
-						class       = "icon-only"
-						title       = "Clear the drum grid"
-						aria-label  = "Clear the drum grid">
-						<span class = "drawn-icon broom-icon" aria-hidden="true"></span>
+					<button data-view = "pitches" title = "Places that sound the same&#10;Alt + P">
+						<i class = "codicon codicon-pulse" aria-hidden = "true"></i>Pitches
 					</button>
 				</div>
 
-				<!-- The step grid is created by the JavaScript file -->
-				<div id="drum-grid"></div>
-			</section>
-
-			<section id="progression-panel" aria-label="Chord progression">
-				<div class="row" id="progression-controls">
-					<input id="progression-input"
-						type         = "text"
-						maxlength    = "500"
-						spellcheck   = "false"
-						autocomplete = "off"
-						placeholder  = "Cx2 Fx3 Gx2 Cx2"
-						aria-label   = "Chord progression"
-						title        = "Chords and bars such as Cx2 Am or 2xC, or Roman numerals such as Ix2 IVx3 V, then Enter" />
-					<button
-						id         = "loop-button"
-						class      = "icon-only"
-						title      = "Loop - start again after the last chord"
-						aria-label = "Loop, start again after the last chord">
-						<i class   = "codicon codicon-sync" aria-hidden="true"></i>
+				<!-- Shown only with the report, over the places of the root buttons and the view switch -->
+				<h2  id = "report-title">Practice report</h2>
+				<div id = "report-buttons">
+					<button id = "practice-export-button" title = "Save your practice time to a file">
+						<i class = "codicon codicon-desktop-download" aria-hidden = "true"></i>Export
 					</button>
-					<!-- The volume sliders show while the mouse is over the speaker -->
-					<div id="sound-wrap">
-						<button id="sound-button" class="icon-only" title="Play the chord notes&#10;Alt + S"
-							aria-label = "Play the chord notes">
-							<i class   = "codicon codicon-unmute" aria-hidden="true"></i>
+					<button id = "practice-import-button" title = "Add the practice time from a file">
+						<i class = "codicon codicon-folder-opened" aria-hidden = "true"></i>Import
+					</button>
+					<button id = "practice-erase-button" title = "Delete all of your practice time">
+						<i class = "codicon codicon-trash" aria-hidden = "true"></i>Erase
+					</button>
+					<input id = "practice-file" type = "file" accept = ".json,application/json" hidden />
+				</div>
+			</div>
+
+			<!-- The JavaScript file hides the buttons that the current view does not use -->
+			<div class = "row" id = "neck-row">
+				<button id    = "major-button" class = "triads-only">Major</button>
+				<button id    = "minor-button" class = "triads-only">Minor</button>
+				<span   class = "gap triads-only"></span>
+
+				<button id    = "sharps-button">Sharps ♯</button>
+				<button id    = "flats-button">Flats ♭</button>
+				<span   class = "gap"></span>
+
+				<button
+					id    = "lines-button"
+					class = "shape-only"
+					title = "Join the notes of a shape&#10;The left and right arrow keys move between shapes">
+					<i class = "codicon codicon-git-commit sideways" aria-hidden = "true"></i>Shape lines
+				</button>
+
+				<!-- Shows only the pitches that can be played on this many strings -->
+				<button class = "count-button pitches-only" data-count = "4">4 strings</button>
+				<button class = "count-button pitches-only" data-count = "3">3</button>
+				<button class = "count-button pitches-only" data-count = "2">2</button>
+				<button class = "count-button pitches-only" data-count = "1">1</button>
+
+				<!-- Chord name or note details, filled in by the JavaScript file -->
+				<!-- aria-live makes screen readers announce the text when it changes -->
+				<span id = "chord-info" aria-live = "polite"></span>
+
+				<!-- Backup of progressions and settings, available in every view -->
+				<div id = "backup-buttons">
+					<button id = "export-button">
+						<i class = "codicon codicon-desktop-download" aria-hidden = "true"></i>Export
+					</button>
+					<button id = "import-button" title = "Add the progressions from a backup file">
+						<i class = "codicon codicon-folder-opened" aria-hidden = "true"></i>Import
+					</button>
+					<input id = "import-file" type = "file" accept = ".json,application/json" hidden />
+				</div>
+			</div>
+
+			<!-- The count-in is shown on top of the neck -->
+			<div id = "neck-area">
+				<!-- Empty drawing area for the neck, filled in by the JavaScript file -->
+				<!-- viewBox sets the drawing's own coordinate system, so it scales to any width -->
+				<svg id = "neck"     viewBox   = "0 0 1400 260" role = "img" aria-label = "Four string bass neck"></svg>
+				<div id = "count-in" aria-live = "assertive" hidden></div>
+			</div>
+
+			<div class = "halves">
+				<section aria-label = "Drum machine">
+					<!-- drum machine -->
+					<div class = "row" id = "drum-controls">
+						<button id = "play-button" title = "The space bar starts and also stops">
+							<i class = "codicon codicon-play" aria-hidden = "true"></i>Play
 						</button>
-						<div id="mixer">
-							<label for = "note-volume">Notes</label>
-							<input id  = "note-volume" type="range" min="0" max="100" step="5" />
-							<label for = "drum-volume">Drums</label>
-							<input id  = "drum-volume" type="range" min="0" max="100" step="5" />
-						</div>
+						<span class = "gap"></span>
+
+						<label for = "bpm-input">BPM</label>
+						<!-- The number box moves 1 BPM at a time -->
+						<span id = "bpm-box">
+							<input id = "bpm-input" type = "number" min = "40" max = "220" step = "1" value = "100" />
+							<span  id = "bpm-steps">
+								<button id = "bpm-up" tabindex = "-1" aria-label = "Faster">
+									<i class = "codicon codicon-chevron-up" aria-hidden = "true"></i>
+								</button>
+								<button id = "bpm-down" tabindex = "-1" aria-label = "Slower">
+									<i class = "codicon codicon-chevron-down" aria-hidden = "true"></i>
+								</button>
+							</span>
+						</span>
+						<!-- The slider moves 5 BPM at a time -->
+						<input id    = "bpm-slider" type = "range" min = "40" max = "220" step = "5" value = "100" aria-label = "Tempo" />
+						<span  class = "gap"></span>
+
+						<button id = "rock-button" class = "icon-only" title = "Rock beat" aria-label = "Rock beat">
+							<i class = "codicon codicon-zap" aria-hidden = "true"></i>
+						</button>
+						<button id = "metronome-button" class = "icon-only" title = "Metronome - one click per beat"
+							aria-label = "Metronome, one click per beat">
+							<span class = "drawn-icon metronome-icon" aria-hidden = "true"></span>
+						</button>
+						<button
+							id         = "clear-button"
+							class      = "icon-only"
+							title      = "Clear the drum grid"
+							aria-label = "Clear the drum grid">
+							<span class = "drawn-icon broom-icon" aria-hidden = "true"></span>
+						</button>
 					</div>
-					<button id="new-button" class="icon-only" title="New progression" aria-label="New progression">
-						<i class="codicon codicon-add" aria-hidden="true"></i>
-					</button>
-					<button id="save-button" class="icon-only" title="Save progression" aria-label="Save progression">
-						<i class="codicon codicon-save" aria-hidden="true"></i>
-					</button>
-					<button id="share-button" class="icon-only" title="Export progressions"
-						aria-label = "Export progressions">
-						<i class   = "codicon codicon-export" aria-hidden="true"></i>
-					</button>
-					<button id="receive-button" class="icon-only" title="Import shared progressions"
-						aria-label = "Import shared progressions">
-						<i class   = "codicon codicon-sign-in" aria-hidden="true"></i>
-					</button>
-					<input id="share-file" type="file" accept=".json,application/json" hidden />
-				</div>
 
-				<!-- Filled in by the JavaScript files -->
-				<div id = "chord-boxes"></div>
-				<div id = "progression-list" role="listbox" aria-label="Saved progressions"></div>
-			</section>
-		</div>
+					<!-- The step grid is created by the JavaScript file -->
+					<div id = "drum-grid"></div>
+				</section>
 
-		<!-- Shown instead of everything below the top row -->
-		<section id="report" aria-label="Practice report">
-			<!-- Both are filled in by the JavaScript file -->
-			<div id = "report-stats"></div>
-			<div id = "report-calendar"></div>
-		</section>
-	</main>
+				<section id = "progression-panel" aria-label = "Chord progression">
+					<div class = "row" id = "progression-controls">
+						<input id = "progression-input"
+							type         = "text"
+							maxlength    = "500"
+							spellcheck   = "false"
+							autocomplete = "off"
+							placeholder  = "Cx2 Fx3 Gx2 Cx2"
+							aria-label   = "Chord progression"
+							title        = "Chords and bars such as Cx2 Am or 2xC, or Roman numerals such as Ix2 IVx3 V, then Enter" />
+						<button
+							id         = "loop-button"
+							class      = "icon-only"
+							title      = "Loop - start again after the last chord"
+							aria-label = "Loop, start again after the last chord">
+							<i class = "codicon codicon-sync" aria-hidden = "true"></i>
+						</button>
+						<!-- The volume sliders show while the mouse is over the speaker -->
+						<div id = "sound-wrap">
+							<button id = "sound-button" class = "icon-only" title = "Play the chord notes&#10;Alt + S"
+								aria-label = "Play the chord notes">
+								<i class = "codicon codicon-unmute" aria-hidden = "true"></i>
+							</button>
+							<div id = "mixer">
+								<label for = "note-volume">Notes</label>
+								<input id  = "note-volume" type = "range" min = "0" max = "100" step = "5" />
+								<label for = "drum-volume">Drums</label>
+								<input id  = "drum-volume" type = "range" min = "0" max = "100" step = "5" />
+							</div>
+						</div>
+						<button id = "new-button" class = "icon-only" title = "New progression" aria-label = "New progression">
+							<i class = "codicon codicon-add" aria-hidden = "true"></i>
+						</button>
+						<button id = "save-button" class = "icon-only" title = "Save progression" aria-label = "Save progression">
+							<i class = "codicon codicon-save" aria-hidden = "true"></i>
+						</button>
+						<button id = "share-button" class = "icon-only" title = "Export progressions"
+							aria-label = "Export progressions">
+							<i class = "codicon codicon-export" aria-hidden = "true"></i>
+						</button>
+						<button id = "receive-button" class = "icon-only" title = "Import shared progressions"
+							aria-label = "Import shared progressions">
+							<i class = "codicon codicon-sign-in" aria-hidden = "true"></i>
+						</button>
+						<input id = "share-file" type = "file" accept = ".json,application/json" hidden />
+					</div>
 
-	<dialog id="choose-dialog">
-		<form method="dialog">
-			<h2 id       = "choose-title"></h2>
-			<label class = "choose-row"><input id="choose-all" type="checkbox" />All</label>
-			<div id      = "choose-list"></div>
-			<div id      = "choose-buttons">
-				<button value = "cancel">Cancel</button>
-				<button id    = "choose-ok" value="ok"></button>
+					<!-- Filled in by the JavaScript files -->
+					<div id = "chord-boxes"></div>
+					<div id = "progression-list" role = "listbox" aria-label = "Saved progressions"></div>
+				</section>
 			</div>
-		</form>
-	</dialog>
 
-	<!-- Loaded last so every element above already exists when it runs -->
-	<script src = "js/music.js"></script>
-	<script src = "js/neck.js"></script>
-	<script src = "js/drums.js"></script>
-	<script src = "js/presets.js"></script>
-	<script src = "js/progressions.js"></script>
-	<script src = "js/settings.js"></script>
-	<script src = "js/share.js"></script>
-	<script src = "js/clock.js"></script>
-	<script src = "js/report.js"></script>
-	<script src = "js/tooltip.js"></script>
-	<script src = "js/app.js"></script>
-</body>
+			<!-- Shown instead of everything below the top row -->
+			<section id = "report" aria-label = "Practice report">
+				<!-- Both are filled in by the JavaScript file -->
+				<div id = "report-stats"></div>
+				<div id = "report-calendar"></div>
+			</section>
+		</main>
+
+		<dialog id = "choose-dialog">
+			<form method = "dialog">
+				<h2    id    = "choose-title"></h2>
+				<label class = "choose-row"><input id = "choose-all" type = "checkbox" />All</label>
+				<div   id    = "choose-list"></div>
+				<div   id    = "choose-buttons">
+					<button value = "cancel">Cancel</button>
+					<button id    = "choose-ok" value = "ok"></button>
+				</div>
+			</form>
+		</dialog>
+
+		<!-- Loaded last so every element above already exists when it runs -->
+		<script src = "js/music.js"></script>
+		<script src = "js/neck.js"></script>
+		<script src = "js/drums.js"></script>
+		<script src = "js/presets.js"></script>
+		<script src = "js/progressions.js"></script>
+		<script src = "js/settings.js"></script>
+		<script src = "js/share.js"></script>
+		<script src = "js/clock.js"></script>
+		<script src = "js/report.js"></script>
+		<script src = "js/tooltip.js"></script>
+		<script src = "js/app.js"></script>
+	</body>
 
 </html>
