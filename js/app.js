@@ -19,12 +19,12 @@ function ConnectNeckControls()
 		document.getElementById( 'root-buttons' ).appendChild( button );
 	} );
 
-	OnClick( 'major-button', () => SelectThird( MAJOR_THIRD ) );
-	OnClick( 'minor-button', () => SelectThird( MINOR_THIRD ) );
+	OnClick( 'major-button',  () => SelectThird( MAJOR_THIRD ) );
+	OnClick( 'minor-button',  () => SelectThird( MINOR_THIRD ) );
 	OnClick( 'sharps-button', () => SelectNames( SHARP_NAMES ) );
-	OnClick( 'flats-button', () => SelectNames( FLAT_NAMES ) );
-	OnClick( 'lines-button', () => { showShapeLines = showShapeLines === false; DrawNeck(); } );
-	OnClick( 'clock-button', ToggleClock );
+	OnClick( 'flats-button',  () => SelectNames( FLAT_NAMES ) );
+	OnClick( 'lines-button',  () => { showShapeLines = showShapeLines === false; DrawNeck(); } );
+	OnClick( 'clock-button',  ToggleClock );
 
 	for( const button of document.querySelectorAll( '#view-switch button' ) )
 	{
@@ -50,7 +50,7 @@ function ConnectNeckControls()
 
 	const neck = document.getElementById( 'neck' );
 
-	neck.addEventListener( 'mouseover', ( event ) => SetHoveredPitch( event.target.closest( '.note' ) ) );
+	neck.addEventListener( 'mouseover',  ( event ) => SetHoveredPitch( event.target.closest( '.note' ) ) );
 	neck.addEventListener( 'mouseleave', () => SetHoveredPitch( null ) );
 }
 
@@ -97,7 +97,7 @@ function SetHoveredPitch( marker )
 	}
 
 	const pitch = ( marker !== null ) ? PitchAt( Number( marker.dataset.string ), Number( marker.dataset.fret ) ) : null;
-	
+
 	if( pitch !== hoveredPitch )
 	{
 		hoveredPitch = pitch;
@@ -190,8 +190,8 @@ function ConnectDrumControls()
 	document.getElementById( 'bpm-slider' ).addEventListener( 'input', ChangeBpm );
 	document.getElementById( 'bpm-input' ).addEventListener( 'change', ChangeBpm );
 
-	OnClick( 'bpm-up', () => ChangeBpm( { target   : { value: bpm + 1 } } ) );
-	OnClick( 'bpm-down', () => ChangeBpm( { target : { value: bpm - 1 } } ) );
+	OnClick( 'bpm-up',   () => ChangeBpm( { target: { value: bpm + 1 } } ) );
+	OnClick( 'bpm-down', () => ChangeBpm( { target: { value: bpm - 1 } } ) );
 }
 
 // Makes the space bar always start or stop, whatever was clicked last
@@ -294,7 +294,7 @@ function StepShape( direction )
 
 	const starts = ShapeStartsFor( rootNote, thirdSize );
 
-	let index    = starts.findIndex( start => ( start.string === shapeStart.string ) && ( start.fret === shapeStart.fret ) );
+	let index = starts.findIndex( start => ( start.string === shapeStart.string ) && ( start.fret === shapeStart.fret ) );
 
 	if( index >= 0 )
 	{
@@ -395,10 +395,10 @@ function ConnectViewKeys()
 		const name = VIEW_KEYS[ event.code ];
 
 		if( ( name === undefined )
-			|| ( event.altKey === false )
+			|| ( event.altKey   === false )
 			|| ( event.shiftKey === true )
-			|| ( event.ctrlKey === true )
-			|| ( event.metaKey === true )
+			|| ( event.ctrlKey  === true )
+			|| ( event.metaKey  === true )
 			|| ( IsDialogOpen() === true )
 			|| ( IsReportOpen() === true ) )
 		{
@@ -415,11 +415,38 @@ function ConnectViewKeys()
 	}, true );
 }
 
+// Alt and S turn the chord notes on or off, the same as the speaker button
+function ConnectSoundKey()
+{
+	window.addEventListener( 'keydown', ( event ) =>
+	{
+		if( ( event.code !== 'KeyS' )
+			|| ( event.altKey   === false )
+			|| ( event.shiftKey === true )
+			|| ( event.ctrlKey  === true )
+			|| ( event.metaKey  === true )
+			|| ( IsDialogOpen() === true )
+			|| ( IsReportOpen() === true ) )
+		{
+			return;
+		}
+
+		// Alt with a letter can type a symbol on a Mac, so this stops that
+		event.preventDefault();
+
+		if( event.repeat === false )
+		{
+			ToggleSound();
+		}
+	}, true );
+}
+
 // Startup
 ConnectNeckControls();
 ConnectLetterKeys();
 ConnectArrowKeys();
 ConnectViewKeys();
+ConnectSoundKey();
 ConnectDrumControls();
 ConnectProgressionControls();
 ConnectMixer();

@@ -33,9 +33,10 @@ function ReadChord( word )
 {
 	// A letter from A to G, then maybe a sharp or flat, then maybe m for minor
 	const letter = word.match( /^([A-Ga-g])(#|♯|b|♭)?(m|min|maj)?$/ );
+
 	if( letter !== null )
 	{
-		const [ , name, accidental = '', quality = '' ] = letter;
+		const [, name, accidental = '', quality = '' ] = letter;
 
 		const isSharp = ( accidental === '#' ) || ( accidental === '♯' );
 		const shift   = ( isSharp === true ) ? 1 : ( accidental !== '' ) ? -1 : 0;
@@ -82,6 +83,7 @@ function ReadProgression( text )
 
 		const countAfter  = word.match( /^(.+?)[x×](\d+)$/i );
 		const countBefore = word.match( /^(\d+)[x×](.+)$/i );
+
 		if( countAfter !== null )
 		{
 			name = countAfter[ 1 ];
@@ -94,6 +96,7 @@ function ReadProgression( text )
 		}
 
 		const chord = ReadChord( name );
+
 		if( ( chord !== null ) && ( bars >= 1 ) && ( bars <= MAX_BARS ) )
 		{
 			chords.push( { ...chord, bars } );
@@ -148,7 +151,8 @@ function ChooseShapes( chords )
 			Math.abs( start.fret - previous.fret ) * 10 + Math.abs( start.string - previous.string );
 
 		const starts = ShapeStartsFor( chord.root, chord.third );
-		previous     = starts.reduce( ( best, start ) => ( Distance( start ) < Distance( best ) ) ? start : best );
+
+		previous = starts.reduce( ( best, start ) => ( Distance( start ) < Distance( best ) ) ? start : best );
 
 		return { ...chord, start: previous };
 	} );
@@ -255,6 +259,7 @@ function PlaceInPlan( bar )
 {
 	let barInChord = bar % playPlan.totalBars;
 	let index      = 0;
+
 	while( barInChord >= playPlan.chords[ index ].bars )
 	{
 		barInChord -= playPlan.chords[ index ].bars;
@@ -290,7 +295,8 @@ function FollowProgression( step, bar )
 		return;
 	}
 
-	const overlay  = document.getElementById( 'count-in' );
+	const overlay = document.getElementById( 'count-in' );
+
 	overlay.hidden = bar >= 0;
 
 	if( bar < 0 )
@@ -314,10 +320,13 @@ function FollowProgression( step, bar )
 // A short helper for building elements
 function MakeElement( tag, className, text )
 {
-	const element     = document.createElement( tag );
+	const element = document.createElement( tag );
+
 	element.className = className;
+
 	// textContent never runs anything, which matters for names loaded from a file
 	element.textContent = text ?? '';
+
 	return element;
 }
 
@@ -333,7 +342,7 @@ function RenderChordBoxes()
 
 	if( errors.length > 0 )
 	{
-		message = `Cannot read: ${errors.join( ', ' )}`;
+		message = `Cannot read: ${ errors.join( ', ' ) }`;
 	}
 	else if( chords.length === 0 )
 	{
@@ -341,7 +350,7 @@ function RenderChordBoxes()
 	}
 	else if( totalBars > MAX_BARS )
 	{
-		message = `That is ${totalBars} bars, the limit is ${MAX_BARS}`;
+		message = `That is ${ totalBars } bars, the limit is ${ MAX_BARS }`;
 	}
 
 	if( message !== '' )
@@ -354,7 +363,8 @@ function RenderChordBoxes()
 	{
 		const isCurrent = index === playingIndex;
 		const box       = MakeElement( 'div', 'chord-box' );
-		box.title       = `${chord.label}, ${chord.bars} ${( chord.bars === 1 ) ? 'bar' : 'bars'}`;
+
+		box.title = `${ chord.label }, ${ chord.bars } ${ ( chord.bars === 1 ) ? 'bar' : 'bars' }`;
 
 		if( isCurrent === true )
 		{
@@ -376,7 +386,7 @@ function RenderChordBoxes()
 
 		if( chord.bars > 8 )
 		{
-			marks.textContent = ( isCurrent === true ) ? `${playingBar + 1} of ${chord.bars}` : `${chord.bars} bars`;
+			marks.textContent = ( isCurrent === true ) ? `${ playingBar + 1 } of ${ chord.bars }` : `${ chord.bars } bars`;
 		}
 		else
 		{
@@ -390,7 +400,8 @@ function RenderChordBoxes()
 		area.appendChild( box );
 	} );
 
-	const current   = area.querySelector( '.current' ) ?? area.querySelector( '.next' );
+	const current = area.querySelector( '.current' ) ?? area.querySelector( '.next' );
+
 	area.scrollLeft = ( current !== null ) ? current.offsetLeft - ( area.clientWidth - current.offsetWidth ) / 2 : 0;
 }
 
@@ -423,21 +434,24 @@ function RenderProgressionList()
 	{
 		const isCurrent = index === currentIndex;
 		const row       = MakeElement( 'div', 'progression-row' );
-		row.tabIndex    = 0;
-		row.title       = `${name}: ${text}`;
-		row.setAttribute( 'role', 'option' );
+
+		row.tabIndex = 0;
+		row.title    = `${ name }: ${ text }`;
+		row.setAttribute( 'role',          'option' );
 		row.setAttribute( 'aria-selected', isCurrent );
 
 		const { totalBars } = ReadProgression( text );
+
 		row.append(
 			MakeElement( 'span', 'row-name', name ),
 			MakeElement( 'span', 'row-text', text ),
-			MakeElement( 'span', 'row-bars', `${totalBars} ${( totalBars === 1 ) ? 'bar' : 'bars'}` ),
+			MakeElement( 'span', 'row-bars', `${ totalBars } ${ ( totalBars === 1 ) ? 'bar' : 'bars' }` ),
 			MakeRowButton( 'edit', 'Rename', () => RenameProgression( index ) ),
 			MakeRowButton( 'trash', 'Delete', () => DeleteProgression( index ) )
 		);
 
 		row.addEventListener( 'click', () => SelectProgression( index ) );
+
 		row.addEventListener( 'keydown', ( event ) =>
 		{
 			if( ( event.key === 'Enter' ) && ( event.target === row ) )
@@ -456,7 +470,8 @@ function RenderProgressionList()
 // A small icon button inside a row
 function MakeRowButton( icon, label, Action )
 {
-	const button     = MakeElement( 'button', 'row-button' );
+	const button = MakeElement( 'button', 'row-button' );
+
 	button.title     = label;
 	button.innerHTML = IconHtml( icon );
 	button.setAttribute( 'aria-label', label );
@@ -504,7 +519,7 @@ function UniqueName( name )
 
 	for( let number = 2; savedProgressions.some( saved => saved.name === candidate ) === true; number++ )
 	{
-		candidate = `${name} (${number})`;
+		candidate = `${ name } (${ number })`;
 	}
 
 	return candidate;
@@ -520,6 +535,7 @@ function SaveProgression()
 	{
 		RenderChordBoxes();
 		document.getElementById( 'progression-input' ).focus();
+
 		return;
 	}
 
@@ -529,15 +545,18 @@ function SaveProgression()
 		{
 			return;
 		}
+
 		savedProgressions[ currentIndex ].text = progressionText;
 	}
 	else
 	{
-		const name = prompt( 'Name this progression', `Progression ${savedProgressions.length + 1}` )?.trim();
+		const name = prompt( 'Name this progression', `Progression ${ savedProgressions.length + 1 }` )?.trim();
+
 		if( ( name === undefined ) || ( name === '' ) )
 		{
 			return;
 		}
+
 		savedProgressions.push( { name: UniqueName( name.slice( 0, 60 ) ), text: progressionText } );
 		currentIndex = savedProgressions.length - 1;
 	}
@@ -550,19 +569,21 @@ function RenameProgression( index )
 {
 	const old  = savedProgressions[ index ].name;
 	const name = prompt( 'New name', old )?.trim().slice( 0, 60 );
+
 	if( ( name === undefined ) || ( name === '' ) || ( name === old ) )
 	{
 		return;
 	}
 
 	savedProgressions[ index ].name = UniqueName( name );
+
 	RenderProgressionList();
 	MarkChanged();
 }
 
 function DeleteProgression( index )
 {
-	if( confirm( `Delete "${savedProgressions[ index ].name}"? This cannot be undone` ) === false )
+	if( confirm( `Delete "${ savedProgressions[ index ].name }"? This cannot be undone` ) === false )
 	{
 		return;
 	}
@@ -572,6 +593,7 @@ function DeleteProgression( index )
 	if( index === currentIndex )
 	{
 		currentIndex = -1;
+
 		SetProgressionText( '' );
 	}
 	else if( index < currentIndex )
@@ -592,6 +614,7 @@ function AddPresets()
 		{
 			continue;
 		}
+
 		seenPresets.push( name );
 
 		if( savedProgressions.some( saved => saved.text === text ) === false )
@@ -614,12 +637,7 @@ function ShowSoundButton()
 // The two sliders that appear over the speaker button
 function ConnectMixer()
 {
-	OnClick( 'sound-button', () =>
-	{
-		isSounding = ( isSounding === false );
-		ShowSoundButton();
-		SaveSettings();
-	} );
+	OnClick( 'sound-button', ToggleSound );
 
 	for( const id of [ 'note-volume', 'drum-volume' ] )
 	{
@@ -629,12 +647,24 @@ function ConnectMixer()
 		{
 			noteVolume = Number( document.getElementById( 'note-volume' ).value );
 			drumVolume = Number( document.getElementById( 'drum-volume' ).value );
+
 			ApplyVolumes();
 		} );
+
 		slider.addEventListener( 'change', MarkChanged );
+
 		// Lets go of the slider, so the arrow keys move the shape again
 		slider.addEventListener( 'pointerup', () => slider.blur() );
 	}
+}
+
+// Turns the playing of the chord notes on or off
+function ToggleSound()
+{
+	isSounding = ( isSounding === false );
+
+	ShowSoundButton();
+	SaveSettings();
 }
 
 function ConnectProgressionControls()
@@ -652,6 +682,7 @@ function ConnectProgressionControls()
 
 	// change fires when the box is left after typing
 	input.addEventListener( 'change', ApplyText );
+
 	input.addEventListener( 'keydown', ( event ) =>
 	{
 		// Enter leaves the box, so the space bar plays again
@@ -665,18 +696,22 @@ function ConnectProgressionControls()
 	OnClick( 'loop-button', () =>
 	{
 		isLooping = ( isLooping === false );
+
 		ShowLoopButton();
+
 		// The faint hint depends on looping, so it is worked out again
 		if( playPlan !== null )
 		{
 			ShowPlayingChord( playingIndex, playingBar );
 		}
+
 		SaveSettings();
 	} );
 
 	OnClick( 'new-button', () =>
 	{
 		currentIndex = -1;
+
 		SetProgressionText( '' );
 		RenderProgressionList();
 		input.focus();

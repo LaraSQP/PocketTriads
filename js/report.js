@@ -30,14 +30,14 @@ function FormatDuration( totalSeconds )
 
 	if( hours > 0 )
 	{
-		return `${WithCommas( hours )} h ${minutes} min`;
+		return `${ WithCommas( hours ) } h ${ minutes } min`;
 	}
 	else if( minutes > 0 )
 	{
-		return `${minutes} min`;
+		return `${ minutes } min`;
 	}
 
-	return `${seconds} s`;
+	return `${ seconds } s`;
 }
 
 // ---------- Statistics ----------
@@ -48,8 +48,8 @@ function PracticeUpToToday()
 	const today = TodayKey();
 
 	return Object.entries( LoadPractice() )
-		.filter( ( [ day ] ) => ( day <= today ) )
-		.sort();
+				 .filter( ( [ day ] ) => ( day <= today ) )
+				 .sort();
 }
 
 // Total time from one date to another, both included
@@ -118,7 +118,7 @@ function Difference( now, before )
 {
 	const sign = ( now >= before ) ? '+' : '−';
 
-	return `${sign}${FormatDuration( Math.abs( now - before ) )}`;
+	return `${ sign }${ FormatDuration( Math.abs( now - before ) ) }`;
 }
 
 // Pairs of name and value, in the order they are shown
@@ -143,8 +143,8 @@ function ReportStats()
 	const prevEnd      = new Date( year, month - 1, Math.min( date, prevLength ) );
 	const firstDay     = ( entries.length > 0 ) ? entries[ 0 ][ 0 ] : TodayKey();
 	const sinceStart   = Math.round( ( today - KeyDate( firstDay ) ) / 86400000 ) + 1;
-	const total        = entries.reduce( ( sum, [ , seconds ] ) => sum + seconds, 0 );
-	const longestDay   = Math.max( 0, ...entries.map( ( [ , seconds ] ) => seconds ) );
+	const total        = entries.reduce( ( sum, [, seconds ] ) => sum + seconds, 0 );
+	const longestDay   = Math.max( 0, ...entries.map( ( [, seconds ] ) => seconds ) );
 	const week         = SumBetween( entries, weekStart, today );
 	const thisMonth    = SumBetween( entries, monthStart, today );
 	const streak       = CurrentStreak( days );
@@ -159,7 +159,7 @@ function ReportStats()
 	const hasLastWeek  = ( firstDay <= DayKey( lastEnd ) );
 	const hasLastMonth = ( firstDay <= DayKey( prevEnd ) );
 
-	const Plural = ( count ) => ( count === 1 ) ? `${count} day` : `${WithCommas( count )} days`;
+	const Plural = ( count ) => ( count === 1 ) ? `${ count } day` : `${ WithCommas( count ) } days`;
 
 	return [
 		[ 'Today', FormatDuration( SumBetween( entries, today, today ) ) ],
@@ -169,12 +169,12 @@ function ReportStats()
 		[ 'Average per practice day', FormatDuration( total / Math.max( 1, practiceDays ) ) ],
 		[ 'Average per week', FormatDuration( total / weeks ) ],
 		[ 'Average per month', FormatDuration( total / months ) ],
-		[ 'Days practiced', `${WithCommas( practiceDays )} of ${WithCommas( sinceStart )}` ],
+		[ 'Days practiced', `${ WithCommas( practiceDays ) } of ${ WithCommas( sinceStart ) }` ],
 		[ 'Current streak', Plural( streak ) ],
 		[ 'Longest streak', Plural( longest ) ],
 		[ 'Longest day', FormatDuration( longestDay ) ],
 		[ 'This year', FormatDuration( SumBetween( entries, new Date( year, 0, 1 ), today ) ) ],
-		[ 'Week vs last, same days', ( hasLastWeek === true ) ? Difference( week, SumBetween( entries, lastStart, lastEnd ) )        : '–' ],
+		[ 'Week vs last, same days', ( hasLastWeek === true ) ? Difference( week, SumBetween( entries, lastStart, lastEnd ) ) : '–' ],
 		[ 'Month vs last, same days', ( hasLastMonth === true ) ? Difference( thisMonth, SumBetween( entries, prevStart, prevEnd ) ) : '–' ]
 	];
 }
@@ -248,9 +248,9 @@ function MoreBar( count )
 {
 	const bar    = MakeElement( 'div', 'more-bar' );
 	const button = document.createElement( 'button' );
-	const months = ( count === 1 ) ? 'month'                              : 'months';
-	const icon   = ( isCalendarExpanded === true ) ? 'chevron-up'           : 'chevron-down';
-	const label  = ( isCalendarExpanded === true ) ? 'Hide earlier months' : `Show ${count} earlier ${months}`;
+	const months = ( count === 1 ) ? 'month' : 'months';
+	const icon   = ( isCalendarExpanded === true ) ? 'chevron-up' : 'chevron-down';
+	const label  = ( isCalendarExpanded === true ) ? 'Hide earlier months' : `Show ${ count } earlier ${ months }`;
 
 	button.innerHTML = IconHtml( icon );
 	button.append( label );
@@ -300,7 +300,7 @@ function ShowMonths( parts )
 // Changes on a new day, and when today gets its first second
 function CurrentCalendarState()
 {
-	return `${TodayKey()} ${PracticedToday() > 0}`;
+	return `${ TodayKey() } ${ PracticedToday() > 0 }`;
 }
 
 // The current month comes first, then back in time to the first recorded month
@@ -378,7 +378,7 @@ function ExportPractice()
 		practice : Object.fromEntries( Object.entries( LoadPractice() ).sort() ),
 	};
 
-	DownloadFile( data, `${STORAGE_KEY}-practice-${Timestamp()}.json` );
+	DownloadFile( data, `${ STORAGE_KEY }-practice-${ Timestamp() }.json` );
 }
 
 function ErasePractice()
@@ -394,8 +394,8 @@ function ErasePractice()
 	const total = FormatDuration( seconds.reduce( ( sum, value ) => sum + value, 0 ) );
 	const word  = ( seconds.length === 1 ) ? 'day' : 'days';
 
-	const isSure = confirm( `Erase all of your practice time, ${total} over ${WithCommas( seconds.length )} ${word}?\n\n`
-		+ 'This cannot be undone. Export it first if you want to keep a copy.' );
+	const isSure = confirm( `Erase all of your practice time, ${ total } over ${ WithCommas( seconds.length ) } ${ word }?\n\n`
+							+ 'This cannot be undone. Export it first if you want to keep a copy.' );
 
 
 	if( isSure === false )
@@ -448,10 +448,10 @@ function ConnectReportControls()
 {
 	const picker = document.getElementById( 'practice-file' );
 
-	OnClick( 'report-button', () => ShowReport( IsReportOpen() === false ) );
+	OnClick( 'report-button',          () => ShowReport( IsReportOpen() === false ) );
 	OnClick( 'practice-export-button', ExportPractice );
 	OnClick( 'practice-import-button', () => picker.click() );
-	OnClick( 'practice-erase-button', ErasePractice );
+	OnClick( 'practice-erase-button',  ErasePractice );
 
 	picker.addEventListener( 'change', () =>
 	{
@@ -465,14 +465,25 @@ function ConnectReportControls()
 
 	window.addEventListener( 'keydown', ( event ) =>
 	{
-		// An open dialog uses Escape to close itself
-		if( ( event.key === 'Escape' )
-			&& ( IsReportOpen() === true )
-			&& ( IsDialogOpen() === false ) )
+		// Alt and R opens or closes the report
+		if( ( event.code !== 'KeyR' )
+			|| ( event.altKey   === false )
+			|| ( event.shiftKey === true )
+			|| ( event.ctrlKey  === true )
+			|| ( event.metaKey  === true )
+			|| ( IsDialogOpen() === true ) )
 		{
-			ShowReport( false );
+			return;
 		}
-	} );
+
+		// Alt with a letter can type a symbol on a Mac, so this stops that
+		event.preventDefault();
+
+		if( event.repeat === false )
+		{
+			ShowReport( IsReportOpen() === false );
+		}
+	}, true );
 
 	// The time of today may have grown since the calendar was drawn
 	document.getElementById( 'report-calendar' ).addEventListener( 'mouseover', ( event ) =>

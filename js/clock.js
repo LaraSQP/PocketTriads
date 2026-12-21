@@ -8,7 +8,7 @@ let clockTimer   = null;
 let clockSeconds = 0;       // what the clock shows, it stays there after stopping
 let clockDay     = null;    // the date the shown time belongs to, null after a reset
 
-const PRACTICE_KEY = `${STORAGE_KEY}-practice`;
+const PRACTICE_KEY = `${ STORAGE_KEY }-practice`;
 
 // ---------- Practice time of each day ----------
 
@@ -17,7 +17,7 @@ function DayKey( date )
 {
 	const Pad = ( number ) => String( number ).padStart( 2, '0' );
 
-	return `${date.getFullYear()}-${Pad( date.getMonth() + 1 )}-${Pad( date.getDate() )}`;
+	return `${ date.getFullYear() }-${ Pad( date.getMonth() + 1 ) }-${ Pad( date.getDate() ) }`;
 }
 
 // The other way around, from 2026-12-16 to a date
@@ -109,7 +109,7 @@ function MergePractice( incoming )
 
 	SavePractice( days );
 
-	return `Practice time: ${added} days added, ${updated} days updated`;
+	return `Practice time: ${ added } days added, ${ updated } days updated`;
 }
 
 function PracticedToday()
@@ -143,10 +143,10 @@ function FormatClock( totalSeconds )
 
 	if( hours > 0 )
 	{
-		return `${hours}:${Pad( minutes )}:${Pad( seconds )}`;
+		return `${ hours }:${ Pad( minutes ) }:${ Pad( seconds ) }`;
 	}
 
-	return `${minutes}:${Pad( seconds )}`;
+	return `${ minutes }:${ Pad( seconds ) }`;
 }
 
 function ShowClock()
@@ -163,8 +163,8 @@ function ShowTooltip()
 {
 	const button = document.getElementById( 'clock-button' );
 
-	button.title = `Practice clock\nPracticed today: ${FormatClock( PracticedToday() )}\n`
-		+ 'Ctrl + space starts and stops it\nCtrl + shift + space resets it';
+	button.title = `Practice clock\nPracticed today: ${ FormatClock( PracticedToday() ) }\n`
+				   + 'Ctrl + space starts and stops it\nCtrl + shift + space resets it';
 }
 
 // Measures from the moment of the press, so a busy page never makes the clock lose time
@@ -236,8 +236,8 @@ function StopClock()
 	clearInterval( clockTimer );
 
 	clockBefore += Date.now() - clockStart;
-	clockStart = null;
-	clockTimer = null;
+	clockStart   = null;
+	clockTimer   = null;
 
 	ShowClock();
 	ShowTooltip();
@@ -278,7 +278,7 @@ function ResetClock()
 
 // The tooltip is brought up to date when the mouse or the keyboard reaches the button
 document.getElementById( 'clock-button' ).addEventListener( 'mouseenter', ShowTooltip );
-document.getElementById( 'clock-button' ).addEventListener( 'focus', ShowTooltip );
+document.getElementById( 'clock-button' ).addEventListener( 'focus',      ShowTooltip );
 
 // Timers are slowed down or paused while the page is hidden, so check the date on the way back
 document.addEventListener( 'visibilitychange', () =>
