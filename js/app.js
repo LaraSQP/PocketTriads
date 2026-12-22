@@ -2,6 +2,12 @@
 // Controls and startup
 // ============================================================
 
+// The note number of each letter key
+const LETTER_NOTES = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
+
+// View switch
+const VIEW_KEYS = { KeyT: 'triads', KeyC: 'chords', KeyN: 'notes', KeyP: 'pitches' };
+
 // Runs an action when the element with this id is clicked
 function OnClick( id, Action )
 {
@@ -246,8 +252,18 @@ function ConnectSpaceBar()
 	}, true );
 }
 
-// The note number of each letter key
-const LETTER_NOTES = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
+// Stops the Tab key from moving focus around the page
+// Dialogs keep it, because Tab is the only way to move inside them by keyboard
+function ConnectTabKey()
+{
+	window.addEventListener( 'keydown', ( event ) =>
+	{
+		if( ( event.key === 'Tab' ) && ( IsDialogOpen() === false ) )
+		{
+			event.preventDefault();
+		}
+	}, true );
+}
 
 // A letter picks that root, Shift and a letter picks its sharp
 // Shift with E gives F and Shift with B gives C, because those are the same sounds
@@ -385,8 +401,6 @@ function SelectView( name )
 	DrawNeck();
 }
 
-const VIEW_KEYS = { KeyT: 'triads', KeyC: 'chords', KeyN: 'notes', KeyP: 'pitches' };
-
 // Alt and T, C, N or P pick Triads, Chords, Notes or Pitches
 function ConnectViewKeys()
 {
@@ -444,6 +458,7 @@ function ConnectSoundKey()
 // Startup
 ConnectNeckControls();
 ConnectLetterKeys();
+ConnectTabKey();
 ConnectArrowKeys();
 ConnectViewKeys();
 ConnectSoundKey();
