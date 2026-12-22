@@ -455,6 +455,77 @@ function ConnectSoundKey()
 	}, true );
 }
 
+// Ctrl with up or down moves through the saved progressions
+// Ctrl with left or right shows the previous or next chord, as if its card was clicked
+function ConnectCtrlArrowKeys()
+{
+	window.addEventListener( 'keydown', ( event ) =>
+	{
+		const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -1, ArrowDown: 1 }[ event.key ];
+
+		if( ( step === undefined )
+			|| ( event.ctrlKey  === false )
+			|| ( event.shiftKey === true )
+			|| ( event.altKey   === true )
+			|| ( event.metaKey  === true )
+			|| ( IsDialogOpen() === true )
+			|| ( IsReportOpen() === true ) )
+		{
+			return;
+		}
+
+		if( ( event.key === 'ArrowUp' ) || ( event.key === 'ArrowDown' ) )
+		{
+			event.preventDefault();
+			StepProgressionList( step );
+			return;
+		}
+
+		// In a text or number box Ctrl and left or right jump by word
+		if( ( ShowsShapes() === false )
+			|| ( event.target.matches( 'input[type="text"], input[type="number"]' ) === true ) )
+		{
+			return;
+		}
+
+		event.preventDefault();
+		StepPreview( step );
+	}, true );
+}
+
+// F1 shows the shortcuts instead of the browser help, and so does the help button
+function ShowHelp()
+{
+	if( IsDialogOpen() === false )
+	{
+		document.getElementById( 'help-dialog' ).showModal();
+	}
+}
+
+function ConnectHelpKey()
+{
+	OnClick( 'help-button', ShowHelp );
+
+	window.addEventListener( 'keydown', ( event ) =>
+	{
+		if( ( event.key !== 'F1' )
+			|| ( event.ctrlKey  === true )
+			|| ( event.altKey   === true )
+			|| ( event.shiftKey === true )
+			|| ( event.metaKey  === true ) )
+		{
+			return;
+		}
+
+		event.preventDefault();
+
+		if( event.repeat === false )
+		{
+			ShowHelp();
+		}
+	}, true );
+}
+
 // Startup
 ConnectNeckControls();
 ConnectLetterKeys();
@@ -462,6 +533,8 @@ ConnectTabKey();
 ConnectArrowKeys();
 ConnectViewKeys();
 ConnectSoundKey();
+ConnectCtrlArrowKeys();
+ConnectHelpKey();
 ConnectDrumControls();
 ConnectProgressionControls();
 ConnectMixer();

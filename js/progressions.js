@@ -534,6 +534,29 @@ function SelectProgression( index )
 	RenderProgressionList();
 }
 
+// Selects the row above (-1) or below (1), in the order the list shows them
+function StepProgressionList( direction )
+{
+	if( savedProgressions.length === 0 )
+	{
+		return;
+	}
+
+	const order = savedProgressions
+		.map( ( progression, index ) => ( { ...progression, index } ) )
+		.sort( CompareNames )
+		.map( ( progression ) => progression.index );
+
+	const at = order.indexOf( currentIndex );
+
+	// With nothing selected, down picks the first row and up picks the last
+	const next = ( at < 0 )
+				 ? ( ( direction > 0 ) ? 0 : order.length - 1 )
+				 : ( at + direction + order.length ) % order.length;
+
+	SelectProgression( order[ next ] );
+}
+
 // Adds (2), (3) and so on until no saved progression has that name
 function UniqueName( name )
 {

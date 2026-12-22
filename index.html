@@ -4,7 +4,7 @@
 	<head>
 		<meta charset = "utf-8" />
 		<!-- Browser tab -->
-		<title>Pocket Triads v1.20</title>
+		<title>Pocket Triads v1.21</title>
 		<link rel = "icon" href = "favicon.svg" type = "image/svg+xml" />
 		<!-- Icon font -->
 		<link rel = "stylesheet" href = "css/codicons/codicon.css" />
@@ -21,6 +21,15 @@
 			<div class = "row">
 				<!-- The twelve root note buttons are created by the JavaScript file -->
 				<div id = "root-buttons"></div>
+
+				<!-- Lists all the keyboard shortcuts -->
+				<button
+					id         = "help-button"
+					class      = "icon-only"
+					title      = "Keyboard shortcuts&#10;F1"
+					aria-label = "Keyboard shortcuts">
+					<i class = "codicon codicon-question" aria-hidden = "true"></i>
+				</button>
 
 				<!-- Practice clock, a press starts it and the next press stops it -->
 				<button
@@ -234,6 +243,29 @@
 				<div   id    = "choose-buttons">
 					<button value = "cancel">Cancel</button>
 					<button id    = "choose-ok" value = "ok"></button>
+				</div>
+			</form>
+		</dialog>
+
+		<dialog id = "help-dialog">
+			<form method = "dialog">
+				<h2>Keyboard shortcuts</h2>
+				<dl id = "help-list">
+					<dt>Space</dt><dd>Start or stop the drums and progression</dd>
+					<dt>Ctrl + Space</dt><dd>Start or stop the practice clock</dd>
+					<dt>Ctrl + Shift + Space</dt><dd>Reset the clock to 0:00</dd>
+					<dt>A to G</dt><dd>Pick the root, with Shift for the sharp</dd>
+					<dt>Left / Right</dt><dd>Previous or next shape, or move the progression</dd>
+					<dt>Shift + Left / Right</dt><dd>Preview the previous or next chord (Chords view)</dd>
+					<dt>Ctrl + Left / Right</dt><dd>Show the previous or next chord of the progression</dd>
+					<dt>Ctrl + Up / Down</dt><dd>Select the previous or next saved progression</dd>
+					<dt>Alt + T / C / N / P</dt><dd>Triads, Chords, Notes or Pitches view</dd>
+					<dt>Alt + S</dt><dd>Chord notes on or off</dd>
+					<dt>Alt + R</dt><dd>Open or close the practice report</dd>
+					<dt>F1</dt><dd>This list</dd>
+				</dl>
+				<div id = "choose-buttons">
+					<button value = "close">Close</button>
 				</div>
 			</form>
 		</dialog>

@@ -318,3 +318,45 @@
 	justify-content : flex-end;
 	gap             : 6px;
 }
+
+/* ---------- Shortcuts dialog ---------- */
+
+#help-dialog
+{
+	width         : 560px;
+	padding       : 18px;
+	border-radius : 8px;
+	background    : var( --panel );
+	color         : var( --text );
+	border        : 1px solid var( --border );
+}
+
+#help-dialog::backdrop
+{
+	background : rgb( 0 0 0 / 65% );
+}
+
+#help-dialog h2
+{
+	margin    : 0 0 12px;
+	font-size : 16px;
+}
+
+#help-list
+{
+	display               : grid;
+	grid-template-columns : max-content 1fr;
+	gap                   : 6px 18px;
+	margin                : 0 0 14px;
+}
+
+#help-list dt
+{
+	font-weight : bold;
+	white-space : nowrap;
+}
+
+#help-list dd
+{
+	margin : 0;
+}

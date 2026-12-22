@@ -16,9 +16,19 @@
 /* The auto margin here and on the view switch shares the free space, which centers the clock */
 #clock-button
 {
-	margin-left          : auto;
+	margin-left          : 0;
 	min-width            : 130px;
 	font-variant-numeric : tabular-nums;
+}
+
+#help-button
+{
+	margin-left : auto;
+}
+
+#help-button .codicon[ class *= "codicon-" ]
+{
+	margin : 0;
 }
 
 /* One rounded capsule, so it does not look like the other buttons */
